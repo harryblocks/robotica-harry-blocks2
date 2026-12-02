@@ -8,9 +8,9 @@
   "repo": "harryblocks/robotica-harry-blocks2",
   "corFundo": "#fff7e3",
   "pdf": {
-    "capaFundo": "#2f5bff",
+    "capaFundo": "#e8322a",
     "capaTexto": "#ffffff",
     "acento": "#ffc928",
-    "titulos": "#2f5bff"
+    "titulos": "#c41f18"
   }
 }
