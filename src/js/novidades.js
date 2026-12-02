@@ -1,0 +1,11 @@
+// O que mudou em cada versão. Aparece uma vez depois que o programa se atualiza.
+// Ao publicar uma versão nova, altere "version" no package.json e acrescente os itens aqui.
+export const NOVIDADES = {
+  '1.0.0': [
+    'Primeira versão!',
+    'Tarefas em quadro (A fazer, Fazendo, Revisão, Feito) com responsáveis, prazos, prioridade e checklist.',
+    'Distribuição automática de tarefas, equilibrando o trabalho entre os integrantes.',
+    'Diário de bordo com fotos, horas, presença e exportação em PDF.',
+    'Atualização automática pelo GitHub.'
+  ]
+};

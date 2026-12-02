@@ -1,0 +1,73 @@
+/* ============ SUPERAÇÃO ============
+   Visual escuro e energético: barra lateral, laranja-fogo com gradientes e brilho. */
+.layout-superacao {
+  --fonte-titulo: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --raio: 16px; --raio-p: 10px;
+  --primaria: #ff6a1f; --primaria-texto: #fff; --acento: #ffb020;
+  --grad: linear-gradient(135deg, #ff8a1f 0%, #ff4d2e 50%, #e5246b 100%);
+}
+html[data-modo=escuro] body.layout-superacao {
+  --fundo: #0a0d18; --superficie: #121726; --superficie-2: #1a2034; --borda: #242b42;
+  --texto: #eef0f7; --texto-2: #c3c8d8; --mudo: #8a91a8;
+  --primaria-suave: rgba(255,106,31,.14);
+  --nav-fundo: #0d111e;
+  --sombra: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.25);
+  --st-afazer: #8a91a8;
+  --coluna-fundo: #0f1422;
+}
+html[data-modo=claro] body.layout-superacao {
+  --fundo: #f6f4f2; --superficie: #ffffff; --superficie-2: #f3efec; --borda: #e9e2dc;
+  --texto: #1b1410; --texto-2: #4a3f38; --mudo: #8b7f76;
+  --primaria: #f25c12; --primaria-suave: #ffeadd;
+  --nav-fundo: #1b1410;
+  --coluna-fundo: #efeae6;
+}
+/* No modo claro a barra lateral continua escura, como marca da equipe */
+html[data-modo=claro] .layout-superacao .nav { --texto: #f5efe9; --texto-2: #cfc3b9; --mudo: #9b8e84; --superficie-2: #2a211c; --borda: #2f2620; color: var(--texto); }
+
+.layout-superacao .nav { position: relative; overflow: hidden; border-right: 0; padding: 22px 14px; }
+.layout-superacao .nav::before { content: ""; position: absolute; width: 320px; height: 320px; left: -160px; top: -160px; background: radial-gradient(circle, rgba(255,106,31,.32), transparent 65%); pointer-events: none; }
+.layout-superacao .nav::after { content: ""; position: absolute; width: 260px; height: 260px; right: -170px; bottom: 40px; background: radial-gradient(circle, rgba(229,36,107,.18), transparent 65%); pointer-events: none; }
+.layout-superacao .nav > * { position: relative; z-index: 1; }
+.layout-superacao .marca-logo { background: var(--grad); box-shadow: 0 8px 24px rgba(255,77,46,.45); border-radius: 14px; }
+.layout-superacao .marca-texto strong { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.layout-superacao .nav-link { padding: 11px 14px; position: relative; }
+.layout-superacao .nav-link.ativo { background: linear-gradient(90deg, rgba(255,106,31,.22), rgba(255,106,31,.04)); color: #fff; }
+html[data-modo=claro] .layout-superacao .nav-link.ativo { color: #fff; }
+.layout-superacao .nav-link.ativo::before { content: ""; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--grad); }
+.layout-superacao .nav-link.ativo .ic { color: var(--primaria); }
+
+.layout-superacao .topo h1 { font-weight: 800; font-size: 28px; letter-spacing: -.025em; }
+.layout-superacao .btn.primario { background: var(--grad); box-shadow: 0 6px 18px rgba(255,77,46,.32); border: 0; }
+.layout-superacao .btn.primario:hover { filter: brightness(1.1); box-shadow: 0 8px 24px rgba(255,77,46,.45); }
+
+.layout-superacao .destaque-painel {
+  --destaque-fundo: #12070a;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(229,36,107,.85) 0%, transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(255,138,31,.95) 0%, transparent 60%),
+    linear-gradient(135deg, #ff4d2e, #a3123f);
+  padding: 34px 36px;
+}
+.layout-superacao .destaque-painel::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 28px 28px; mask-image: linear-gradient(90deg, transparent 30%, #000); pointer-events: none;
+}
+.layout-superacao .destaque-painel > * { position: relative; z-index: 1; }
+.layout-superacao .titulo-grande { font-size: 40px; letter-spacing: -.035em; }
+.layout-superacao .contagem { background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.18); }
+.layout-superacao .contagem.perto .contagem-num { animation: pulsar 1.6s infinite; }
+
+.layout-superacao .numero-ic { background: var(--primaria-suave); }
+.layout-superacao .anel { background: conic-gradient(from 0deg, #ff8a1f, #ff4d2e calc(var(--p) * .5%), #e5246b calc(var(--p) * 1%), var(--superficie-2) 0); }
+.layout-superacao .tarefa { border-color: transparent; }
+html[data-modo=escuro] .layout-superacao .tarefa { background: #161c2e; border-color: #222a40; }
+.layout-superacao .tarefa.pr-alta { box-shadow: inset 3px 0 0 var(--perigo); }
+.layout-superacao .coluna { border: 1px solid var(--borda); }
+.layout-superacao .vazio > .ic { background: var(--grad); color: #fff; box-shadow: 0 10px 28px rgba(255,77,46,.35); }
+.layout-superacao .secao-diario h3 { color: var(--primaria); }
+.layout-superacao .id-dia b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.layout-superacao .membro::before { height: 3px; }
+.layout-superacao .modal { border-color: var(--borda); }
+html[data-modo=escuro] .layout-superacao .modal-fundo { background: rgba(0,0,0,.6); }

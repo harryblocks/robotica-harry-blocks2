@@ -1,0 +1,63 @@
+{
+  "name": "robotica-harry-blocks2",
+  "productName": "Harry Blocks",
+  "version": "1.0.0",
+  "description": "Tarefas e diário de bordo da equipe de robótica Harry Blocks",
+  "author": "harryblocks",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "io.github.harryblocks.harryblocks",
+    "productName": "Harry Blocks",
+    "executableName": "HarryBlocks",
+    "files": [
+      "main.js",
+      "preload.js",
+      "equipe.json",
+      "src/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "HarryBlocks-Instalador-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Harry Blocks",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "harryblocks",
+        "repo": "robotica-harry-blocks2",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

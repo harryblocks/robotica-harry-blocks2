@@ -1,0 +1,16 @@
+{
+  "id": "harry-blocks",
+  "nome": "Harry Blocks",
+  "slogan": "Equipe de robótica",
+  "layout": "harry-blocks",
+  "modoPadrao": "claro",
+  "appId": "io.github.harryblocks.harryblocks",
+  "repo": "harryblocks/robotica-harry-blocks2",
+  "corFundo": "#fff7e3",
+  "pdf": {
+    "capaFundo": "#2f5bff",
+    "capaTexto": "#ffffff",
+    "acento": "#ffc928",
+    "titulos": "#2f5bff"
+  }
+}
