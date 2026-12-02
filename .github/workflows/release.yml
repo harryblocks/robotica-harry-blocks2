@@ -1,0 +1,66 @@
+name: Publicar versao
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Conferir o codigo
+        shell: bash
+        run: |
+          node --check main.js
+          node --check preload.js
+          for f in src/js/*.js src/js/views/*.js; do node --input-type=module --check < "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('equipe.json','utf8'))"
+
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+
+      - name: Ler versao e montar notas
+        id: ver
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          echo "versao=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then echo "existe=1" >> "$GITHUB_OUTPUT"; else echo "existe=0" >> "$GITHUB_OUTPUT"; fi
+          node -e "
+            const s = require('fs').readFileSync('src/js/novidades.js','utf8').replace('export const NOVIDADES =','module.exports =');
+            const m = {}; new Function('module', s)(m);
+            const itens = (m.exports || {})['$v'] || [];
+            let t = '## Novidades da versão $v\n\n' + itens.map(i => '- ' + i).join('\n');
+            t += '\n\nO programa instalado se atualiza sozinho. Para instalar do zero, baixe o instalador .exe abaixo e abra.';
+            require('fs').writeFileSync('build/notas.md', t);
+          "
+          cat build/notas.md
+
+      - name: Montar e publicar a release
+        if: steps.ver.outputs.existe == '0' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx electron-builder --win --publish always -c.releaseInfo.releaseNotesFile=build/notas.md
+
+      - name: Montar sem publicar (versao ja existe ou outro ramo)
+        if: steps.ver.outputs.existe == '1' || github.ref != 'refs/heads/main'
+        run: npx electron-builder --win --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: |
+            dist/*.exe
+            dist/latest.yml
