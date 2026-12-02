@@ -44,15 +44,17 @@ jobs:
             const itens = (m.exports || {})['$v'] || [];
             let t = '## Novidades da versão $v\n\n' + itens.map(i => '- ' + i).join('\n');
             t += '\n\nO programa instalado se atualiza sozinho. Para instalar do zero, baixe o instalador .exe abaixo e abra.';
-            require('fs').writeFileSync('build/notas.md', t);
+            const p = JSON.parse(require('fs').readFileSync('package.json','utf8'));
+            p.build.releaseInfo = { releaseNotes: t };
+            require('fs').writeFileSync('package.json', JSON.stringify(p, null, 2));
+            console.log(t);
           "
-          cat build/notas.md
 
       - name: Montar e publicar a release
         if: steps.ver.outputs.existe == '0' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: npx electron-builder --win --publish always -c.releaseInfo.releaseNotesFile=build/notas.md
+        run: npx electron-builder --win --publish always
 
       - name: Montar sem publicar (versao ja existe ou outro ramo)
         if: steps.ver.outputs.existe == '1' || github.ref != 'refs/heads/main'
